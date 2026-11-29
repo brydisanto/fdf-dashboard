@@ -1,5 +1,5 @@
 {
-  "updatedAt": 1795917912868,
+  "updatedAt": 1795947469934,
   "seededFromBlock": 37869067,
   "wallets": {
     "0x9f2a925715f8df7ef91fff969120394339ab6b06": {
@@ -40330,6 +40330,66 @@
       "firstToken": "1356730929",
       "firstSide": "buy",
       "firstShares": 1160.092807424594,
+      "firstUsd": 0
+    },
+    "0x0150a776eb428f1b192b2c232f18b4e63e3dfb38": {
+      "firstSeenAt": 1795932398000,
+      "firstBlock": 63710112,
+      "firstLogIndex": 23,
+      "firstTx": "0x382bac00dce3555932ced2f1513b00429ee82e3864cb94f52a8af2ad514277cd",
+      "firstToken": "1356730929",
+      "firstSide": "buy",
+      "firstShares": 1159.4202898550725,
+      "firstUsd": 0
+    },
+    "0x8cf8b04ae0eba5867c6d68fc4a32b6a04dbb150c": {
+      "firstSeenAt": 1795932398000,
+      "firstBlock": 63710113,
+      "firstLogIndex": 45,
+      "firstTx": "0xb928363d08bfbe17acf4290dbf7d7670bc660be79be9fd1d3356c004bde6b1b5",
+      "firstToken": "1356730929",
+      "firstSide": "buy",
+      "firstShares": 5797.101449275362,
+      "firstUsd": 0
+    },
+    "0x63e91413a7587865829dbb1c294b6f810424b8cd": {
+      "firstSeenAt": 1795932398000,
+      "firstBlock": 63710113,
+      "firstLogIndex": 49,
+      "firstTx": "0x477c52422f47f1a07bee075fedd09a5d10bf6a7f70adc3c7ee29161e07afd849",
+      "firstToken": "1356730929",
+      "firstSide": "buy",
+      "firstShares": 1159.4202898550725,
+      "firstUsd": 0
+    },
+    "0x14a398aa3f79e2a71e261da91801c53a833e4cf0": {
+      "firstSeenAt": 1795932398000,
+      "firstBlock": 63710113,
+      "firstLogIndex": 53,
+      "firstTx": "0xdc285040a7009e53bf8c70411e86f51ad1a22fcec6f1de3e6911466d51117c2b",
+      "firstToken": "1356730929",
+      "firstSide": "buy",
+      "firstShares": 1159.4202898550725,
+      "firstUsd": 0
+    },
+    "0xe50f7638ab4f4e02fafb55a55bd00a1a88386146": {
+      "firstSeenAt": 1795932398000,
+      "firstBlock": 63710113,
+      "firstLogIndex": 57,
+      "firstTx": "0x5d4bc2ef0ffd8b932999aa72bbb049a6f919740e067d05d694f8b1956f8cff9f",
+      "firstToken": "1356730929",
+      "firstSide": "buy",
+      "firstShares": 1159.4202898550725,
+      "firstUsd": 0
+    },
+    "0xb5ce3ee3a6004b758e96c7d52c788abe8b480b38": {
+      "firstSeenAt": 1795932401000,
+      "firstBlock": 63710128,
+      "firstLogIndex": 84,
+      "firstTx": "0xfbe8a11eadf4a4c6370fcfe629a788a27023c204e23aa8bab80c257d1a0b186d",
+      "firstToken": "1356730929",
+      "firstSide": "buy",
+      "firstShares": 1159.4202898550725,
       "firstUsd": 0
     }
   }
