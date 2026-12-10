@@ -9,9 +9,10 @@
  * What it changes:
  *   - appends completed weeks not already present (by tournament id),
  *     numbering them after the last captured week
- *   - replaces tpByWeek from the full TP histories (so any late
- *     corrections Sport.fun makes are picked up), mapping each reward to
- *     a week by its settlement date = the week's last kickoff date
+ *   - updates tpByWeek from the TP histories (so any late corrections
+ *     Sport.fun makes are picked up), mapping each reward to a week by
+ *     its settlement date = the week's last kickoff date; weeks older
+ *     than the history's ten-settlement window keep their stored TP
  *   - replaces the active-shares snapshot
  *
  * It refuses to write if a week does not pay exactly 16 TP placements,
@@ -86,10 +87,14 @@ async function main() {
   const weeks = [...cap.weeks, ...newWeeks].sort((a, b) => a.week - b.week);
 
   // Map each reward to its week by settlement date (MMDD of last kickoff).
+  // Start from the TP already on file: Sport.fun's history now returns
+  // only the last ten settlements (Dec 2026), so older weeks are absent
+  // from a fresh capture and must be kept, not wiped. Weeks inside the
+  // window are overwritten, which still picks up late corrections.
   const weekByMmdd = new Map(weeks.map((w) => [w.lastKickoff.slice(5, 7) + w.lastKickoff.slice(8, 10), w.week]));
-  const tpByWeek = {};
+  const tpByWeek = JSON.parse(JSON.stringify(cap.tpByWeek ?? {}));
   for (const [tid, list] of Object.entries(rewards)) {
-    tpByWeek[tid] = {};
+    tpByWeek[tid] ??= {};
     for (const { mmdd, y } of list) {
       const w = weekByMmdd.get(mmdd);
       if (w == null) {

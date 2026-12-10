@@ -1,10 +1,11 @@
 /*
  * Weekly Sport.fun capture for the 2026 tournament matrix.
  *
- * Runs INSIDE a signed-in pro.football.fun tab (every endpoint it calls
+ * Runs INSIDE a signed-in pro.sport.fun tab (every endpoint it calls
  * needs the session's bearer token, which never leaves the page). Use a
- * lightweight page such as https://pro.football.fun/api/nfl/v1/config:
- * the full app page can freeze under a long-running script.
+ * lightweight page such as https://pro.sport.fun/api/nfl/v1/config:
+ * the full app page can freeze under a long-running script. (The site
+ * moved from pro.football.fun to pro.sport.fun in late 2026.)
  *
  * Usage in the tab's console / a javascript tool:
  *   1. Paste this file, then call:
