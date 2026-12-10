@@ -99,7 +99,7 @@ export function SellerWatchPlayersTable({ rows }: { rows: SellerWatchPlayer[] })
               <Th left>Player</Th>
               <Th sortKey="fastPct" current={sortKey} dir={dir} onSort={onSort} divider title="Wallets selling 8%+ of their position per week">Fast</Th>
               <Th sortKey="largePct" current={sortKey} dir={dir} onSort={onSort} title="Holders worth $50K+ that sell slowly but every week">Large</Th>
-              <Th sortKey="sellerPct" current={sortKey} dir={dir} onSort={onSort} title="Every wallet that net sold $500+ this week">All</Th>
+              <Th sortKey="sellerPct" current={sortKey} dir={dir} onSort={onSort} title="Every heavy seller: wallets that sold more than they bought this week, past the threshold in the page intro">All</Th>
               <Th sortKey="netFlowPct" current={sortKey} dir={dir} onSort={onSort} divider title="All wallets: buys and swaps in minus sells and swaps out, % of active shares">Net flow</Th>
               <Th sortKey="change7d" current={sortKey} dir={dir} onSort={onSort}>Price</Th>
               <Th sortKey="buybackPct" current={sortKey} dir={dir} onSort={onSort} title="Shares the buyback wallet bought, % of active shares">Buyback</Th>
