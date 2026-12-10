@@ -26,7 +26,9 @@ import { getWalletLabel } from "./wallet-labels";
 const DAY = 86_400_000;
 const WINDOW_MS = 7 * DAY;
 const RECENT_MS = 3 * DAY;
-export const MIN_NET_SELL_USD = 500;
+// $100 catches ~94% of all net selling (Dec 2026: 43 wallets); $500
+// caught only two thirds of it from 9 wallets once volume thinned out.
+export const MIN_NET_SELL_USD = 100;
 export const FAST_EXIT_RATE = 0.08;          // ≥ 8% of the position sold in a week
 export const LARGE_HOLDER_USD = 50_000;      // slow sellers this big count as large holders
 export const SMALL_PLAYER_USD = 10_000;      // below this active market cap, one trade moves the price
