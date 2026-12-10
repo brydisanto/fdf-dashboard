@@ -31,7 +31,8 @@ const RECENT_MS = 3 * DAY;
 export const MIN_NET_SELL_USD = 100;
 export const FAST_EXIT_RATE = 0.08;          // ≥ 8% of the position sold in a week
 export const LARGE_HOLDER_USD = 50_000;      // slow sellers this big count as large holders
-export const SMALL_PLAYER_USD = 10_000;      // below this active market cap, one trade moves the price
+export const SMALL_PLAYER_USD = 10_000;
+export const EXITED_DUST_USD = 1;            // holdings below this count as fully exited      // below this active market cap, one trade moves the price
 const HISTORY_WEEKS = 4;
 
 const SYSTEM_WALLETS = new Set([
@@ -51,6 +52,7 @@ export interface HeavySeller {
   holdUsd: number;            // current holdings at spot
   positions: number;
   exitRate: number;           // 0..1, share of the position sold this week
+  exited: boolean;            // holds under EXITED_DUST_USD now: fully sold out
   weeksSelling: number;       // of weeksTracked, weeks with sells > buys
   weeksTracked: number;
   top: { player: NflPlayer; usd: number }[];
@@ -186,7 +188,7 @@ export const getSellerWatch = cache(async (): Promise<SellerWatch> => {
     holdings.set(wallet, held);
     sellers.push({
       wallet, kind, netSold7d: net, sold3d: f.sell3, bought3d: f.buy3, holdUsd,
-      positions: held.size, exitRate,
+      positions: held.size, exitRate, exited: holdUsd < EXITED_DUST_USD,
       weeksSelling: f.weekly.filter((w) => w.sell > w.buy).length, weeksTracked,
       top: top.sort((a, b) => b.usd - a.usd).slice(0, 3),
     });
