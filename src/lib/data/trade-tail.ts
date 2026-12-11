@@ -41,12 +41,17 @@ const FALLBACK_BLOCK_TIME_MS = 200;
 // or extremely stale (e.g. cold start, indexer broken for days). The
 // snapshot covers history; this is just for fresh tail catchup.
 //
-// Sized to the real indexer lag, not a worst case. A 5h window once
-// pulled 500+ txs and therefore 500+ receipt RPCs per scan — enough to
-// get ~half of them rate-limited by the public Base RPC, which surfaced
-// as "$0.00000/$0" rows in the live feed. Keeping the window tight is
-// what actually fixes that; the throttle below is the safety net.
-const TAIL_WINDOW_MS = 90 * 60_000;
+// Sized to the real indexer lag. GitHub runs the indexer only every
+// 10-12 hours now, so a 90-minute window left most of each day missing
+// from Seller Watch and the rollups. 24h covers that gap; it is only
+// affordable on the wide log path (a few parallel queries) and while
+// volume is modest (~150-300 trades a day in Dec 2026). A 5h window
+// once pulled 500+ receipt RPCs and got half of them rate-limited
+// ("$0.00000/$0" rows), so the narrow fallback keeps the old 90 min and
+// the receipt throttle below stays the safety net.
+const TAIL_WINDOW_MS = 24 * 3_600_000;
+const NARROW_TAIL_WINDOW_MS = 90 * 60_000;
+const WIDE_LOGS_CONCURRENCY = 4;
 
 // publicnode answers wide eth_getLogs ranges for recent blocks (30k
 // tested), so the tail tries it first in WIDE_LOGS_BLOCKS chunks: a
@@ -97,11 +102,10 @@ const USDC_TRANSFER_TOPIC =
 const USDC_LC = USDC_ADDRESS.toLowerCase();
 
 // Module cache so concurrent ISR regens / page renders share a single
-// scan. 30s is short enough that fresh trades surface within half a
-// minute once they land on-chain, long enough to amortize RPC cost
-// across the burst of in-flight renders right after an ISR regen.
+// scan. 60s keeps the live feed within a minute of the chain while the
+// (now up to 24h) scan runs at most once a minute per instance.
 let cache: { ts: number; fromBlock: bigint; trades: IndexedTrade[] } | null = null;
-const CACHE_TTL_MS = 30_000;
+const CACHE_TTL_MS = 60_000;
 
 export async function tailNflTrades(lastIndexedBlock: number): Promise<IndexedTrade[]> {
   const now = Date.now();
@@ -152,19 +156,27 @@ export async function tailNflTrades(lastIndexedBlock: number): Promise<IndexedTr
     const fetchNarrow = (from: bigint, to: bigint) => client.getLogs(logFilter(from, to));
     const fetchWide = (from: bigint, to: bigint) => wideClient.getLogs(logFilter(from, to));
     type ShareLog = Awaited<ReturnType<typeof fetchNarrow>>[number];
-    const scanAll = async (fetch: (from: bigint, to: bigint) => Promise<ShareLog[]>, chunk: bigint) => {
-      const out: ShareLog[] = [];
-      for (let from = scanFrom; from <= head; from += chunk) {
-        const to = from + chunk - 1n < head ? from + chunk - 1n : head;
-        out.push(...(await fetch(from, to)));
+    const ranges = (start: bigint, chunk: bigint) => {
+      const out: [bigint, bigint][] = [];
+      for (let from = start; from <= head; from += chunk) {
+        out.push([from, from + chunk - 1n < head ? from + chunk - 1n : head]);
       }
       return out;
     };
-    let shareLogs: ShareLog[];
+    let shareLogs: ShareLog[] = [];
     try {
-      shareLogs = await scanAll(fetchWide, WIDE_LOGS_BLOCKS);
+      // Wide ranges, a few at a time (publicnode has no burst limit).
+      const all = ranges(scanFrom, WIDE_LOGS_BLOCKS);
+      for (let i = 0; i < all.length; i += WIDE_LOGS_CONCURRENCY) {
+        const batch = await Promise.all(all.slice(i, i + WIDE_LOGS_CONCURRENCY).map(([a, b]) => fetchWide(a, b)));
+        for (const logs of batch) shareLogs.push(...logs);
+      }
     } catch {
-      shareLogs = await scanAll(fetchNarrow, LOGS_CHUNK_BLOCKS);
+      // Narrow path: 500-block queries, sequential, so only the last 90 min.
+      const narrowBlocks = BigInt(Math.ceil(NARROW_TAIL_WINDOW_MS / blockTimeMsEach));
+      const narrowFrom = head - narrowBlocks + 1n > scanFrom ? head - narrowBlocks + 1n : scanFrom;
+      shareLogs = [];
+      for (const [a, b] of ranges(narrowFrom, LOGS_CHUNK_BLOCKS)) shareLogs.push(...(await fetchNarrow(a, b)));
     }
 
     // Filter NFL share movements that involve a user wallet (skip

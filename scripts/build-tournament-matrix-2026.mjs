@@ -125,7 +125,7 @@ async function main() {
     weekDates: Object.fromEntries(capture.weeks.map((w) => [w.week, { first: w.firstKickoff, last: w.lastKickoff }])),
     generatedAt: new Date().toISOString(),
     capturedAt: capture.capturedAt,
-    source: "pro.football.fun Live Scores standings",
+    source: "pro.sport.fun Live Scores standings",
     scoring: "fdf",
     matched,
     unmatched: [...unmatched],

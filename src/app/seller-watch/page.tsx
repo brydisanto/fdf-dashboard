@@ -135,6 +135,7 @@ async function Body() {
 
   const fast = r.sellers.filter((s) => s.kind === "fast");
   const large = r.sellers.filter((s) => s.kind === "large");
+  const exited = r.sellers.filter((s) => s.exited);
   const atRisk = r.players.filter((p) => !p.tier).slice(0, AT_RISK_SHOWN);
   // Safest first, then steady; within a tier, least seller stock, best
   // buying and price lead, and small players (one trade moves them) sink.
@@ -154,7 +155,7 @@ async function Body() {
         <StatCell
           label="Heavy Sellers"
           value={fmtNum(r.sellers.length)}
-          sub={`${fast.length} fast · ${large.length} large`}
+          sub={`${fast.length} fast · ${large.length} large · ${exited.length} exited`}
         />
         <StatCell
           label="Still Held by Sellers"
@@ -205,7 +206,7 @@ async function Body() {
       <div className="mt-6">
         <SectionHead
           title="Heavy Sellers"
-          hint="Exit pace = sold this week as a share of what they sold plus what they still hold"
+          hint="Exit pace = sold this week as a share of what they sold plus what they still hold · amber rows have sold out completely"
           right={<Pill tone="muted">{fmtNum(r.sellers.length)} wallets</Pill>}
         />
         <Card variant="press" padded={false}>
@@ -294,14 +295,25 @@ function SellersTable({ sellers }: { sellers: HeavySeller[] }) {
         </thead>
         <tbody>
           {sellers.map((s) => (
-            <tr key={s.wallet} style={{ borderBottom: "1px solid var(--color-line)" }}>
+            // Fully exited sellers get an amber wash and edge marker: they
+            // sold everything, so nothing of theirs is left to hit the market.
+            <tr
+              key={s.wallet}
+              style={{
+                borderBottom: "1px solid var(--color-line)",
+                background: s.exited ? "color-mix(in oklab, var(--color-flag) 9%, transparent)" : undefined,
+                boxShadow: s.exited ? "inset 3px 0 0 var(--color-flag)" : undefined,
+              }}
+            >
               <Td align="left" className="pl-5" mono>
                 <Link href={`/wallet/${s.wallet}`} className="hover:text-[var(--accent-soft)]">
                   {shortAddr(s.wallet, 6, 4)}
                 </Link>
               </Td>
               <Td align="center">
-                {s.kind === "fast" ? (
+                {s.exited ? (
+                  <Pill tone="warn">Exited</Pill>
+                ) : s.kind === "fast" ? (
                   <Pill tone="loss">Fast</Pill>
                 ) : s.kind === "large" ? (
                   <Pill tone="warn">Large</Pill>
@@ -313,7 +325,13 @@ function SellersTable({ sellers }: { sellers: HeavySeller[] }) {
               <Td align="center" mono dim={s.sold3d <= 0}>
                 {s.sold3d > 0 ? fmtUsd(s.sold3d, { digits: 0 }) : "—"}
               </Td>
-              <Td align="center" mono>{fmtUsd(s.holdUsd, { digits: 0 })}</Td>
+              <Td align="center" mono>
+                {s.exited ? (
+                  <span style={{ color: "var(--color-flag)", fontWeight: 700 }}>Exited · $0</span>
+                ) : (
+                  fmtUsd(s.holdUsd, { digits: 0 })
+                )}
+              </Td>
               <Td align="center" mono>
                 <span style={{ color: s.kind === "fast" ? "var(--color-penalty)" : undefined }}>
                   {Math.round(s.exitRate * 100)}% / wk
@@ -323,8 +341,10 @@ function SellersTable({ sellers }: { sellers: HeavySeller[] }) {
                 {s.weeksSelling}/{s.weeksTracked}
               </Td>
               <Td align="left" className="pr-5">
-                <span style={{ fontSize: 12, color: "var(--color-text-muted)" }}>
-                  {s.top.map((t) => `${t.player.displayName} ${fmtUsd(t.usd, { compact: true })}`).join(" · ")}
+                <span style={{ fontSize: 12, color: s.exited ? "var(--color-flag)" : "var(--color-text-muted)" }}>
+                  {s.exited
+                    ? "Sold out"
+                    : s.top.map((t) => `${t.player.displayName} ${fmtUsd(t.usd, { compact: true })}`).join(" · ")}
                 </span>
               </Td>
             </tr>
