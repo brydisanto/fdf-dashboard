@@ -1,17 +1,13 @@
 {
   "current": {
-    "ts": 1797151648067,
-    "count": 2921,
-    "largestPoolHolderCount": 675,
+    "ts": 1797262435005,
+    "count": 0,
+    "largestPoolHolderCount": 0,
     "pools": 76,
-    "durationMs": 1032201,
-    "fullScan": false
+    "durationMs": 146834,
+    "fullScan": true
   },
   "history": [
-    {
-      "ts": 1786516857166,
-      "count": 2807
-    },
     {
       "ts": 1786524892397,
       "count": 2808
@@ -2887,6 +2883,10 @@
     {
       "ts": 1797151648067,
       "count": 2921
+    },
+    {
+      "ts": 1797262435005,
+      "count": 0
     }
   ]
 }
