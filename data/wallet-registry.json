@@ -1,5 +1,5 @@
 {
-  "updatedAt": 1797353728198,
+  "updatedAt": 1797407853899,
   "seededFromBlock": 37869067,
   "wallets": {
     "0x9f2a925715f8df7ef91fff969120394339ab6b06": {
@@ -41311,6 +41311,156 @@
       "firstSide": "buy",
       "firstShares": 6813.638385063123,
       "firstUsd": 10
+    },
+    "0x28d203b459da257b1e42466a0af82a9dd0cc3ba6": {
+      "firstSeenAt": 1797402804000,
+      "firstBlock": 71062145,
+      "firstLogIndex": 178,
+      "firstTx": "0x23be24a64d9be3b0fa6f49271f4bf611857ac2ee9a47119282fc13d7e41a0c22",
+      "firstToken": "67997479",
+      "firstSide": "buy",
+      "firstShares": 6061.73494345679,
+      "firstUsd": 6
+    },
+    "0xfc2c44436f03234d577e8204a02b47ae5500de7f": {
+      "firstSeenAt": 1797402482000,
+      "firstBlock": 71060533,
+      "firstLogIndex": 63,
+      "firstTx": "0x1e027634d512ce36baf57569d1cdffa817c5674782e314d715e7e38eada94d6e",
+      "firstToken": "1886297532",
+      "firstSide": "buy",
+      "firstShares": 2583.171770676793,
+      "firstUsd": 2
+    },
+    "0xfabca3a278d8a457c419c9fb62ed2ed9a7dbe0f9": {
+      "firstSeenAt": 1797400480000,
+      "firstBlock": 71050524,
+      "firstLogIndex": 72,
+      "firstTx": "0x6dee43f7656c3f25a5f2cec5a8d872fcd0e4296ef77e9fa729fc2cd90d4646e6",
+      "firstToken": "439100286",
+      "firstSide": "buy",
+      "firstShares": 2405.9693176735846,
+      "firstUsd": 3
+    },
+    "0x15ae04f114f3b60ef07775d0a7bf6c50533889ca": {
+      "firstSeenAt": 1797400412000,
+      "firstBlock": 71050183,
+      "firstLogIndex": 52,
+      "firstTx": "0x56e357ef6d1538ec60648466f47284d1d5f30366cc732108f3b47f09f2fa8a75",
+      "firstToken": "1356730929",
+      "firstSide": "buy",
+      "firstShares": 2393.3047358006,
+      "firstUsd": 2
+    },
+    "0x6e5499e5606483eec161e612964a3ab529404852": {
+      "firstSeenAt": 1797400337000,
+      "firstBlock": 71049809,
+      "firstLogIndex": 85,
+      "firstTx": "0x937d1bfe73faddce27b4a8c965e5d5c483445b6930f6cfb6c13a704b0527722f",
+      "firstToken": "646914359",
+      "firstSide": "buy",
+      "firstShares": 2780.4450997656545,
+      "firstUsd": 2
+    },
+    "0x56a7326fc85540985379b9e60fd79bb093dd8185": {
+      "firstSeenAt": 1797400276000,
+      "firstBlock": 71049502,
+      "firstLogIndex": 104,
+      "firstTx": "0xcaf06b666a185ef45fe5f7aad211bd88dbd0c9256c33a5e36ebe2c8bdacd730c",
+      "firstToken": "88065636",
+      "firstSide": "buy",
+      "firstShares": 3593.3634411921953,
+      "firstUsd": 2
+    },
+    "0x0481b519f7708da3957b12ceab35ce461addfd6b": {
+      "firstSeenAt": 1797400200000,
+      "firstBlock": 71049123,
+      "firstLogIndex": 48,
+      "firstTx": "0x830487ec3e51094aecee42f715b69a947306a580587cb538e4458a4f4804ce84",
+      "firstToken": "1886297532",
+      "firstSide": "buy",
+      "firstShares": 2585.2174786775986,
+      "firstUsd": 2
+    },
+    "0x4abe3beee39fa1677e3df258cf5a7d28275bbcb8": {
+      "firstSeenAt": 1797400106000,
+      "firstBlock": 71048655,
+      "firstLogIndex": 22,
+      "firstTx": "0xe6b3c80c38e27d917201c881ecb4a802d1344a8c9f524e388e24550c9320891e",
+      "firstToken": "646914359",
+      "firstSide": "buy",
+      "firstShares": 1391.07906875113,
+      "firstUsd": 1
+    },
+    "0x66b738584b033d9c34e0053ce230a1f370ce63b9": {
+      "firstSeenAt": 1797398511000,
+      "firstBlock": 71040681,
+      "firstLogIndex": 46,
+      "firstTx": "0x0f1aac9c28356e9f98e4defd118e957e253506c09831c8d82c4f5beb42eb8b7b",
+      "firstToken": "403250563",
+      "firstSide": "buy",
+      "firstShares": 7916.252694677151,
+      "firstUsd": 3
+    },
+    "0x1cab2971bcbea9ab5650c30627ac9e27e3d97f53": {
+      "firstSeenAt": 1797398483000,
+      "firstBlock": 71040538,
+      "firstLogIndex": 50,
+      "firstTx": "0x9f11ee6fa6046b3aecf20ed29e5d08b00bd2b71455132c896b781c324ad59e39",
+      "firstToken": "88065636",
+      "firstSide": "buy",
+      "firstShares": 3596.720134871472,
+      "firstUsd": 2
+    },
+    "0xff7ab87101de2f10b2c92350c407e2376a6320bc": {
+      "firstSeenAt": 1797398470000,
+      "firstBlock": 71040473,
+      "firstLogIndex": 38,
+      "firstTx": "0x1447f8a14d7002ccb4157d203b1df8d3c7614ea770f577228fe300f3f3212e7d",
+      "firstToken": "1356730929",
+      "firstSide": "buy",
+      "firstShares": 5951.58117612069,
+      "firstUsd": 5
+    },
+    "0x8e70f00c90b58479bcfbe434a8a937678ec1769a": {
+      "firstSeenAt": 1797398470000,
+      "firstBlock": 71040476,
+      "firstLogIndex": 49,
+      "firstTx": "0xc6c6a145080e1d63b0c83ee36c4a9c90c179df0659f0d3e461da3b02ce932f18",
+      "firstToken": "1886297532",
+      "firstSide": "buy",
+      "firstShares": 6472.00963257219,
+      "firstUsd": 5
+    },
+    "0x6c37811d18ffc8fda773b9079b51fd159c13468e": {
+      "firstSeenAt": 1797396080000,
+      "firstBlock": 71028524,
+      "firstLogIndex": 48,
+      "firstTx": "0x73632ae6b6d7faf05e2399aedb327b4799eb6ca008dc2f48cb8996f8de43c81c",
+      "firstToken": "403250563",
+      "firstSide": "buy",
+      "firstShares": 2591.6673615288546,
+      "firstUsd": 1
+    },
+    "0xae09d86b41cc4082b3315eee3e4f147e52c7d1e8": {
+      "firstSeenAt": 1797396081000,
+      "firstBlock": 71028528,
+      "firstLogIndex": 25,
+      "firstTx": "0x33c9da505e8f16a88d65bb01ef057196ee98629b60f137c2691f8c74ab8b960a",
+      "firstToken": "769476837",
+      "firstSide": "buy",
+      "firstShares": 9581.745505767589,
+      "firstUsd": 4
+    },
+    "0x1d92bccdffb95bdaea960c2c25764faa588575b8": {
+      "firstSeenAt": 1797396079000,
+      "firstBlock": 71028521,
+      "firstLogIndex": 79,
+      "firstTx": "0x36db730d1d3e4ea60c19501ce24b027c2cd15fef8634a7fd7315359280ddfdeb",
+      "firstToken": "646914359",
+      "firstSide": "buy",
+      "firstShares": 2768.5191768015447,
+      "firstUsd": 2
     }
   }
 }
