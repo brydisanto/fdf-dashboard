@@ -1,9 +1,9 @@
 {
   "wallet": "0xd9dd74e1109fa6fb8772706594bcabfbedfb706d",
   "seededFromBlock": 38610049,
-  "lastIndexedBlock": 70610904,
-  "updatedAt": 1797313129325,
-  "usdcBalance": 4786.43,
+  "lastIndexedBlock": 70970803,
+  "updatedAt": 1797385011189,
+  "usdcBalance": 19786.43,
   "holdings": [],
   "players": {
     "33526712": {
@@ -159334,6 +159334,14 @@
       "tx": "0x761b385e0e0f0dc27aec86076006ceba045135e28eb03735be0d77f4ff9a12d5",
       "shares": 300783.3423,
       "tokens": 18
+    },
+    {
+      "kind": "funding",
+      "block": 70672023,
+      "ts": 1797324780000,
+      "tx": "0xea814a4627cec705820b59b5674de6cd0186073da7b4f37a59f2024115801a36",
+      "usdcIn": 15000,
+      "from": "0x241c8005c070924b6087ea88e55f8fdf7022aace"
     }
   ]
 }
