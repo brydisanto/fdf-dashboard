@@ -1,5 +1,5 @@
 {
-  "updatedAt": 1797489709585,
+  "updatedAt": 1797515421013,
   "seededFromBlock": 37869067,
   "wallets": {
     "0x9f2a925715f8df7ef91fff969120394339ab6b06": {
@@ -41521,6 +41521,16 @@
       "firstSide": "buy",
       "firstShares": 1525.6158843371293,
       "firstUsd": 1
+    },
+    "0x89fe4e2ee564708b8047c09ccebf4195219c5cc4": {
+      "firstSeenAt": 1797489910000,
+      "firstBlock": 71497674,
+      "firstLogIndex": 64,
+      "firstTx": "0xbb613d6962b62d67ddfba7a7f1ef9675aefbb90a9da710c99d6c91541c0ebf85",
+      "firstToken": "532139037",
+      "firstSide": "buy",
+      "firstShares": 5125.873943672709,
+      "firstUsd": 5
     }
   }
 }
