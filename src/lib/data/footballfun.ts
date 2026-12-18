@@ -71,11 +71,30 @@ const REVALIDATE = {
   holders: 1800,      // 30 min — full holder pagination is hundreds of calls
 } as const;
 
+// Circuit breaker. In Dec 2026 Tenero began accepting connections and
+// never answering; with no timeout every page that touched it (home,
+// Top Wallets, New Wallets, Seller Watch, wallet pages) hung until the
+// function was killed. Each call now gives up after TENERO_TIMEOUT_MS,
+// and a timeout or network failure marks Tenero down for
+// TENERO_COOLDOWN_MS so the other ~75 per-token calls in the same
+// render fail instantly instead of each waiting out the timeout. Every
+// caller already falls back (on-chain prices, empty metadata) on throw.
+const TENERO_TIMEOUT_MS = 5_000;
+const TENERO_COOLDOWN_MS = 10 * 60_000;
+let teneroDownUntil = 0;
+
 async function tget<T>(path: string, revalidate: number): Promise<T> {
+  if (Date.now() < teneroDownUntil) throw new Error(`Upstream marked down; skipped ${path}`);
   const url = `${API_BASE}${path}`;
   let attempt = 0;
   while (true) {
-    const res = await fetch(url, { next: { revalidate } });
+    let res: Response;
+    try {
+      res = await fetch(url, { next: { revalidate }, signal: AbortSignal.timeout(TENERO_TIMEOUT_MS) });
+    } catch (err) {
+      teneroDownUntil = Date.now() + TENERO_COOLDOWN_MS;
+      throw new Error(`Upstream unreachable on ${path}: ${(err as Error).message}`);
+    }
     if (res.status === 429 && attempt < 3) {
       const wait = 250 * (attempt + 1) ** 2;
       await new Promise((r) => setTimeout(r, wait));
@@ -315,7 +334,7 @@ async function getFunPriceInfo(): Promise<{ priceUsd: number; change24h: number 
   try {
     const res = await fetch(
       `https://api.dexscreener.com/latest/dex/pairs/base/${FUN_PAIR}`,
-      { next: { revalidate: 60 } },
+      { next: { revalidate: 60 }, signal: AbortSignal.timeout(5_000) },
     );
     if (!res.ok) return { priceUsd: 0, change24h: 0 };
     const json = (await res.json()) as { pair?: DexScreenerPair; pairs?: DexScreenerPair[] };
