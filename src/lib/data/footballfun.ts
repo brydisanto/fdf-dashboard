@@ -1221,6 +1221,12 @@ export async function getPlayer(id: string): Promise<PlayerSummary | null> {
       if (h) excluded += h.balance;
     }
     summary.activeSupply = Math.max(0, summary.maxSupply - Math.round(excluded));
+    // Holder count from the on-chain index, as in getPlayers: Next's data
+    // cache can keep serving a months-old Tenero holder_count while
+    // Tenero itself is down.
+    const { readTokenHolders } = await import("./token-holders");
+    const n = (await readTokenHolders())?.tokens[player.tokenIdSuffix]?.holderCount;
+    if (n) summary.holders = n;
     return summary;
   } catch {
     // Fall back to the bulk list if the per-token call fails for any reason.
