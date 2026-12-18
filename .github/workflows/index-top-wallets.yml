@@ -74,7 +74,7 @@ jobs:
         shell: bash
         run: |
           set -e
-          git add data/top-wallets.json
+          git add data/top-wallets.json data/token-holders.json data/unique-holders.json
           if git diff --staged --quiet; then
             echo "No leaderboard changes."
             exit 0

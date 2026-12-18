@@ -762,6 +762,18 @@ async function computePlayers(): Promise<PlayerSummary[]> {
     summary.activeSupply = Math.max(0, summary.maxSupply - Math.round(excluded));
   }
 
+  // Holder counts from the on-chain holder index; Tenero's holder_count
+  // is 0 whenever Tenero is down (it stopped answering in Dec 2026).
+  const { readTokenHolders } = await import("./token-holders");
+  const holderIndex = await readTokenHolders();
+  if (holderIndex) {
+    for (const summary of summaries) {
+      const roster = ROSTER_BY_ID.get(summary.id);
+      const n = roster ? holderIndex.tokens[roster.tokenIdSuffix]?.holderCount : undefined;
+      if (n) summary.holders = n;
+    }
+  }
+
   return summaries;
 }
 
@@ -1821,14 +1833,22 @@ async function fetchAllHolders(tokenAddress: string, maxPages = 14): Promise<Ten
 export async function getHolders(id: string): Promise<HolderBucket[]> {
   const player = ROSTER_BY_ID.get(id);
   if (!player) return [];
-  const rows = await fetchAllHolders(player.tokenAddress);
-  if (rows.length === 0) return [];
-
-  const balances = rows
-    .filter((r) => r.wallet_address?.toLowerCase() !== SWAP_ROUTER_LC)
-    .map((r) => Number(r.balance ?? 0))
-    .filter((n) => Number.isFinite(n) && n > 0)
-    .sort((a, b) => b - a);
+  // On-chain holder index first (Tenero's holder endpoint went dark in
+  // Dec 2026); Tenero only if the index is missing this player.
+  const { readTokenHolders } = await import("./token-holders");
+  const indexed = (await readTokenHolders())?.tokens[player.tokenIdSuffix];
+  let balances: number[];
+  if (indexed) {
+    balances = indexed.balances;
+  } else {
+    const rows = await fetchAllHolders(player.tokenAddress);
+    balances = rows
+      .filter((r) => r.wallet_address?.toLowerCase() !== SWAP_ROUTER_LC)
+      .map((r) => Number(r.balance ?? 0))
+      .filter((n) => Number.isFinite(n) && n > 0)
+      .sort((a, b) => b - a);
+  }
+  if (balances.length === 0) return [];
   const total = balances.reduce((a, b) => a + b, 0) || 1;
 
   const buckets: HolderBucket[] = [
@@ -1861,6 +1881,18 @@ export interface TopHolder {
 export async function getTopHolders(id: string, limit = 25): Promise<TopHolder[]> {
   const player = ROSTER_BY_ID.get(id);
   if (!player) return [];
+  const { readTokenHolders } = await import("./token-holders");
+  const indexed = (await readTokenHolders())?.tokens[player.tokenIdSuffix];
+  if (indexed) {
+    const total = indexed.totalHeld || 1;
+    return indexed.top.slice(0, limit).map((r) => ({
+      address: r.address,
+      balance: r.balance,
+      startHoldingAt: r.firstHeldAt,
+      lastActiveAt: r.lastActiveAt,
+      sharePct: +((r.balance / total) * 100).toFixed(3),
+    }));
+  }
   const rows = await fetchAllHolders(player.tokenAddress);
   const filtered = rows
     .filter((r) => r.wallet_address && r.wallet_address.toLowerCase() !== SWAP_ROUTER_LC)

@@ -5,9 +5,10 @@ name: Index NFL Holders
 # without paying for any storage. The deployed app does NOT redeploy
 # when the data branch updates (Vercel only watches main).
 
+# Schedule removed Dec 2026: this paginated Tenero, which stopped
+# answering, so every run hung until cancelled (and one wrote a 0).
+# Unique holders now come from index-top-wallets.mjs, on-chain.
 on:
-  schedule:
-    - cron: "5 * * * *"
   workflow_dispatch:
 
 permissions:
