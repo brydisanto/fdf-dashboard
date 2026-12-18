@@ -71,11 +71,30 @@ const REVALIDATE = {
   holders: 1800,      // 30 min — full holder pagination is hundreds of calls
 } as const;
 
+// Circuit breaker. In Dec 2026 Tenero began accepting connections and
+// never answering; with no timeout every page that touched it (home,
+// Top Wallets, New Wallets, Seller Watch, wallet pages) hung until the
+// function was killed. Each call now gives up after TENERO_TIMEOUT_MS,
+// and a timeout or network failure marks Tenero down for
+// TENERO_COOLDOWN_MS so the other ~75 per-token calls in the same
+// render fail instantly instead of each waiting out the timeout. Every
+// caller already falls back (on-chain prices, empty metadata) on throw.
+const TENERO_TIMEOUT_MS = 5_000;
+const TENERO_COOLDOWN_MS = 10 * 60_000;
+let teneroDownUntil = 0;
+
 async function tget<T>(path: string, revalidate: number): Promise<T> {
+  if (Date.now() < teneroDownUntil) throw new Error(`Upstream marked down; skipped ${path}`);
   const url = `${API_BASE}${path}`;
   let attempt = 0;
   while (true) {
-    const res = await fetch(url, { next: { revalidate } });
+    let res: Response;
+    try {
+      res = await fetch(url, { next: { revalidate }, signal: AbortSignal.timeout(TENERO_TIMEOUT_MS) });
+    } catch (err) {
+      teneroDownUntil = Date.now() + TENERO_COOLDOWN_MS;
+      throw new Error(`Upstream unreachable on ${path}: ${(err as Error).message}`);
+    }
     if (res.status === 429 && attempt < 3) {
       const wait = 250 * (attempt + 1) ** 2;
       await new Promise((r) => setTimeout(r, wait));
@@ -315,7 +334,7 @@ async function getFunPriceInfo(): Promise<{ priceUsd: number; change24h: number 
   try {
     const res = await fetch(
       `https://api.dexscreener.com/latest/dex/pairs/base/${FUN_PAIR}`,
-      { next: { revalidate: 60 } },
+      { next: { revalidate: 60 }, signal: AbortSignal.timeout(5_000) },
     );
     if (!res.ok) return { priceUsd: 0, change24h: 0 };
     const json = (await res.json()) as { pair?: DexScreenerPair; pairs?: DexScreenerPair[] };
@@ -741,6 +760,18 @@ async function computePlayers(): Promise<PlayerSummary[]> {
       if (h) excluded += h.balance;
     }
     summary.activeSupply = Math.max(0, summary.maxSupply - Math.round(excluded));
+  }
+
+  // Holder counts from the on-chain holder index; Tenero's holder_count
+  // is 0 whenever Tenero is down (it stopped answering in Dec 2026).
+  const { readTokenHolders } = await import("./token-holders");
+  const holderIndex = await readTokenHolders();
+  if (holderIndex) {
+    for (const summary of summaries) {
+      const roster = ROSTER_BY_ID.get(summary.id);
+      const n = roster ? holderIndex.tokens[roster.tokenIdSuffix]?.holderCount : undefined;
+      if (n) summary.holders = n;
+    }
   }
 
   return summaries;
@@ -1802,14 +1833,22 @@ async function fetchAllHolders(tokenAddress: string, maxPages = 14): Promise<Ten
 export async function getHolders(id: string): Promise<HolderBucket[]> {
   const player = ROSTER_BY_ID.get(id);
   if (!player) return [];
-  const rows = await fetchAllHolders(player.tokenAddress);
-  if (rows.length === 0) return [];
-
-  const balances = rows
-    .filter((r) => r.wallet_address?.toLowerCase() !== SWAP_ROUTER_LC)
-    .map((r) => Number(r.balance ?? 0))
-    .filter((n) => Number.isFinite(n) && n > 0)
-    .sort((a, b) => b - a);
+  // On-chain holder index first (Tenero's holder endpoint went dark in
+  // Dec 2026); Tenero only if the index is missing this player.
+  const { readTokenHolders } = await import("./token-holders");
+  const indexed = (await readTokenHolders())?.tokens[player.tokenIdSuffix];
+  let balances: number[];
+  if (indexed) {
+    balances = indexed.balances;
+  } else {
+    const rows = await fetchAllHolders(player.tokenAddress);
+    balances = rows
+      .filter((r) => r.wallet_address?.toLowerCase() !== SWAP_ROUTER_LC)
+      .map((r) => Number(r.balance ?? 0))
+      .filter((n) => Number.isFinite(n) && n > 0)
+      .sort((a, b) => b - a);
+  }
+  if (balances.length === 0) return [];
   const total = balances.reduce((a, b) => a + b, 0) || 1;
 
   const buckets: HolderBucket[] = [
@@ -1842,6 +1881,18 @@ export interface TopHolder {
 export async function getTopHolders(id: string, limit = 25): Promise<TopHolder[]> {
   const player = ROSTER_BY_ID.get(id);
   if (!player) return [];
+  const { readTokenHolders } = await import("./token-holders");
+  const indexed = (await readTokenHolders())?.tokens[player.tokenIdSuffix];
+  if (indexed) {
+    const total = indexed.totalHeld || 1;
+    return indexed.top.slice(0, limit).map((r) => ({
+      address: r.address,
+      balance: r.balance,
+      startHoldingAt: r.firstHeldAt,
+      lastActiveAt: r.lastActiveAt,
+      sharePct: +((r.balance / total) * 100).toFixed(3),
+    }));
+  }
   const rows = await fetchAllHolders(player.tokenAddress);
   const filtered = rows
     .filter((r) => r.wallet_address && r.wallet_address.toLowerCase() !== SWAP_ROUTER_LC)

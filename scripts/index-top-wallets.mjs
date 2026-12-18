@@ -54,6 +54,8 @@ const RPC_URLS = (process.env.BASE_RPC_URLS || process.env.BASE_RPC_URL ||
   "https://mainnet.base.org,https://base.gateway.tenderly.co,https://base-rpc.publicnode.com")
   .split(",").map((u) => u.trim()).filter(Boolean);
 const REFINE_TOP_N = 500;
+const HOLDERS_TOP_N = 100;          // per player, for the Largest Holders table
+const HOLDER_HISTORY_LIMIT = 720;   // matches holder-indexer.ts
 
 // Roster of NFL token IDs (must match src/lib/data/roster.ts).
 const TOKEN_ID_SUFFIXES = [
@@ -338,6 +340,36 @@ async function main() {
 
   const wallets = refined;   // already ranked by value, custodians removed
 
+  // Holder data from the same on-chain reads, replacing what used to
+  // come from Tenero (dark since Dec 2026): per-player holder counts and
+  // largest holders for the player pages, and the site-wide unique
+  // holder count. Covers every wallet that has ever held NFL shares.
+  const holders = ranked.filter((w) => !NON_ACTIVE.has(w.address));
+  const byToken = {};
+  for (const suffix of TOKEN_ID_SUFFIXES) {
+    const rows = [];
+    for (const w of holders) {
+      const b = w.balances[suffix];
+      if (b > 0) rows.push([w.address, b]);
+    }
+    rows.sort((a, b) => b[1] - a[1]);
+    const total = rows.reduce((a, r) => a + r[1], 0);
+    byToken[suffix] = {
+      holderCount: rows.length,
+      totalHeld: +total.toFixed(6),
+      // Every holder's balance for the distribution buckets, top 100 with
+      // dates for the Largest Holders table.
+      balances: rows.map((r) => +r[1].toFixed(6)),
+      top: rows.slice(0, HOLDERS_TOP_N).map(([address, balance]) => ({
+        address,
+        balance: +balance.toFixed(6),
+        firstHeldAt: registry.wallets[address]?.firstSeenAt ?? 0,
+        lastActiveAt: lastTrade.get(address) ?? 0,
+      })),
+    };
+  }
+  const tokenHolders = { ts: Date.now(), generatedAt: new Date().toISOString(), uniqueHolders: holders.length, tokens: byToken };
+
   // Sanity check: never overwrite a good snapshot with degenerate
   // output. Two failure modes:
   //   (a) Total outage — every balance read fails, wallets≈0. Caught
@@ -395,8 +427,22 @@ async function main() {
 
   await fs.mkdir(dataDir, { recursive: true });
   await fs.writeFile(dest, JSON.stringify(snapshot) + "\n", "utf8");
+  await fs.writeFile(path.join(dataDir, "token-holders.json"), JSON.stringify(tokenHolders) + "\n", "utf8");
+
+  // Unique holder count + history (same shape holder-indexer.ts reads).
+  // Zero counts are dropped: they are failed runs of the old Tenero
+  // indexer, not real readings.
+  const uhPath = path.join(dataDir, "unique-holders.json");
+  let uh = { current: null, history: [] };
+  try { uh = JSON.parse(await fs.readFile(uhPath, "utf8")); } catch { /* cold start */ }
+  const largest = Math.max(0, ...Object.values(byToken).map((t) => t.holderCount));
+  uh.current = { ts: tokenHolders.ts, count: holders.length, largestPoolHolderCount: largest,
+    pools: TOKEN_ID_SUFFIXES.length, durationMs: Date.now() - start, fullScan: true };
+  uh.history = [...(uh.history ?? []).filter((h) => h.count > 0), { ts: tokenHolders.ts, count: holders.length }]
+    .slice(-HOLDER_HISTORY_LIMIT);
+  await fs.writeFile(uhPath, JSON.stringify(uh) + "\n", "utf8");
   console.log(
-    `Snapshot written: wallets=${wallets.length} candidates=${allCandidates.length} durationMs=${snapshot.durationMs}`,
+    `Snapshot written: wallets=${wallets.length} candidates=${allCandidates.length} uniqueHolders=${holders.length} durationMs=${snapshot.durationMs}`,
   );
 }
 
