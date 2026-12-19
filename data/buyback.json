@@ -1,44 +1,44 @@
 {
   "wallet": "0xd9dd74e1109fa6fb8772706594bcabfbedfb706d",
   "seededFromBlock": 38610049,
-  "lastIndexedBlock": 72340874,
-  "updatedAt": 1797658718330,
-  "usdcBalance": 15584.43,
+  "lastIndexedBlock": 72447632,
+  "updatedAt": 1797680008948,
+  "usdcBalance": 15286.43,
   "holdings": [
     {
       "playerId": "courtland-sutton",
       "tokenIdSuffix": "1986714215",
-      "shares": 23434.3497
-    },
-    {
-      "playerId": "treveyon-henderson",
-      "tokenIdSuffix": "637063064",
-      "shares": 17224.8072
+      "shares": 11210.9421
     },
     {
       "playerId": "isiah-pacheco",
       "tokenIdSuffix": "509502421",
-      "shares": 9351.8309
+      "shares": 9157.6534
     },
     {
-      "playerId": "josh-jacobs",
-      "tokenIdSuffix": "1511237082",
-      "shares": 8496.6238
-    },
-    {
-      "playerId": "kenneth-walker",
-      "tokenIdSuffix": "1634868202",
-      "shares": 4330.1758
+      "playerId": "jk-dobbins",
+      "tokenIdSuffix": "184212668",
+      "shares": 7553.5208
     },
     {
       "playerId": "khalil-shakir",
       "tokenIdSuffix": "1631265816",
-      "shares": 3163.2622
+      "shares": 3118.681
+    },
+    {
+      "playerId": "josh-jacobs",
+      "tokenIdSuffix": "1511237082",
+      "shares": 2703.9454
     },
     {
       "playerId": "kyren-williams",
       "tokenIdSuffix": "1704342915",
-      "shares": 2046.4531
+      "shares": 2022.4385
+    },
+    {
+      "playerId": "kenneth-walker",
+      "tokenIdSuffix": "1634868202",
+      "shares": 1709.0945
     }
   ],
   "players": {
@@ -71,11 +71,11 @@
       "lastTs": 1797494401000
     },
     "184212668": {
-      "shares": 1212582.0381,
-      "usd": 329.9,
-      "baskets": 320,
+      "shares": 1334282.7374,
+      "usd": 345.9,
+      "baskets": 336,
       "firstTs": 1789655163000,
-      "lastTs": 1797656161000
+      "lastTs": 1797678062000
     },
     "202647757": {
       "shares": 1321636.9905,
@@ -92,11 +92,11 @@
       "lastTs": 1791999063000
     },
     "280776288": {
-      "shares": 514756.262,
-      "usd": 89.9586,
-      "baskets": 85,
+      "shares": 665246.5384,
+      "usd": 102.9586,
+      "baskets": 98,
       "firstTs": 1789657803000,
-      "lastTs": 1797655741000
+      "lastTs": 1797675541000
     },
     "298000720": {
       "shares": 987545.8766,
@@ -155,11 +155,11 @@
       "lastTs": 1797494401000
     },
     "509502421": {
-      "shares": 547745.7133,
-      "usd": 57,
-      "baskets": 55,
+      "shares": 732724.8215,
+      "usd": 77,
+      "baskets": 75,
       "firstTs": 1797593041000,
-      "lastTs": 1797658201000
+      "lastTs": 1797678181000
     },
     "532139037": {
       "shares": 2340576.8035,
@@ -190,11 +190,11 @@
       "lastTs": 1789992603000
     },
     "637063064": {
-      "shares": 1235043.3666,
-      "usd": 445.2264,
-      "baskets": 431,
+      "shares": 1333868.7521,
+      "usd": 474.2264,
+      "baskets": 460,
       "firstTs": 1789651385000,
-      "lastTs": 1797658201000
+      "lastTs": 1797677941000
     },
     "646914359": {
       "shares": 1789060.9775,
@@ -288,11 +288,11 @@
       "lastTs": 1797057721000
     },
     "1049357910": {
-      "shares": 1162787.9221,
-      "usd": 688.6406,
-      "baskets": 681,
+      "shares": 1307255.1871,
+      "usd": 707.6406,
+      "baskets": 700,
       "firstTs": 1789653363000,
-      "lastTs": 1797656102000
+      "lastTs": 1797675901000
     },
     "1072658622": {
       "shares": 638346.3495,
@@ -358,11 +358,11 @@
       "lastTs": 1790849103000
     },
     "1511237082": {
-      "shares": 1033047.5303,
-      "usd": 468.6614,
-      "baskets": 448,
+      "shares": 1097305.0548,
+      "usd": 491.6614,
+      "baskets": 471,
       "firstTs": 1789655763000,
-      "lastTs": 1797657901000
+      "lastTs": 1797678062000
     },
     "1561296583": {
       "shares": 373861.3937,
@@ -400,18 +400,18 @@
       "lastTs": 1795952222000
     },
     "1631265816": {
-      "shares": 701797.5377,
-      "usd": 424.6784,
-      "baskets": 418,
+      "shares": 770872.0156,
+      "usd": 446.6784,
+      "baskets": 440,
       "firstTs": 1789655283000,
-      "lastTs": 1797656581000
+      "lastTs": 1797678062000
     },
     "1634868202": {
-      "shares": 781312.9512,
-      "usd": 2323.7952,
-      "baskets": 1925,
+      "shares": 837024.2591,
+      "usd": 2388.7952,
+      "baskets": 1990,
       "firstTs": 1789651203000,
-      "lastTs": 1797658201000
+      "lastTs": 1797678181000
     },
     "1675627806": {
       "shares": 1098994.1167,
@@ -428,11 +428,11 @@
       "lastTs": 1797494401000
     },
     "1704342915": {
-      "shares": 871132.0226,
-      "usd": 1812.8862,
-      "baskets": 1506,
+      "shares": 919947.6325,
+      "usd": 1836.8862,
+      "baskets": 1530,
       "firstTs": 1789655943000,
-      "lastTs": 1797658201000
+      "lastTs": 1797678062000
     },
     "1708223670": {
       "shares": 1536676.68,
@@ -526,18 +526,18 @@
       "lastTs": 1797057601000
     },
     "1965487160": {
-      "shares": 1069317.3934,
-      "usd": 669.5986,
-      "baskets": 639,
+      "shares": 1134398.1217,
+      "usd": 703.5986,
+      "baskets": 673,
       "firstTs": 1789651745000,
-      "lastTs": 1797655741000
+      "lastTs": 1797677282000
     },
     "1986714215": {
-      "shares": 1331024.7733,
-      "usd": 157.4808,
-      "baskets": 149,
+      "shares": 1708715.3935,
+      "usd": 190.4808,
+      "baskets": 182,
       "firstTs": 1789658883000,
-      "lastTs": 1797658082000
+      "lastTs": 1797678062000
     },
     "1987964071": {
       "shares": 1758057.5842,
@@ -165540,6 +165540,824 @@
       "netUsd": 4,
       "shares": 15704.2687,
       "tokens": 4
+    },
+    {
+      "kind": "buy",
+      "block": 72342433,
+      "ts": 1797658862000,
+      "tx": "0x5dff04a5801e4e9ed2bbd21655e177f661c9faaea0f150ce9d8f31d962d2ac19",
+      "usdcSpent": 8.08,
+      "usdcRefund": 0.08,
+      "netUsd": 8,
+      "shares": 44453.6899,
+      "tokens": 8
+    },
+    {
+      "kind": "buy",
+      "block": 72343929,
+      "ts": 1797659161000,
+      "tx": "0xe612d45ba49bed4c20ab254473d4e041aa314d14468e33471a1de5d1b9162cbd",
+      "usdcSpent": 7.07,
+      "usdcRefund": 0.07,
+      "netUsd": 7,
+      "shares": 46133.3891,
+      "tokens": 7
+    },
+    {
+      "kind": "buy",
+      "block": 72345130,
+      "ts": 1797659401000,
+      "tx": "0xef80df7b4e3ea87f70947e4098a46489e5602dfd134bc8cff6a1e68a4c519b6c",
+      "usdcSpent": 3.03,
+      "usdcRefund": 0.03,
+      "netUsd": 3,
+      "shares": 5736.5643,
+      "tokens": 3
+    },
+    {
+      "kind": "buy",
+      "block": 72345729,
+      "ts": 1797659521000,
+      "tx": "0x2c8fb41c06c009d0cb5e3dccfbb54505cbcd983bc868c6a0d37e1c1b78479c47",
+      "usdcSpent": 2.02,
+      "usdcRefund": 0.02,
+      "netUsd": 2,
+      "shares": 13711.8413,
+      "tokens": 2
+    },
+    {
+      "kind": "return",
+      "block": 72348138,
+      "ts": 1797660003000,
+      "tx": "0xcc3ad31d9a22fa5c745f805a224c367f60298f1d8368aed0daedfb9ab47d5407",
+      "shares": 178082.9873,
+      "tokens": 11
+    },
+    {
+      "kind": "buy",
+      "block": 72349332,
+      "ts": 1797660242000,
+      "tx": "0xf4a2d98aefae2c08e8d60a7a8b0afee11060813c0085315073f12a52e6a2e623",
+      "usdcSpent": 6.06,
+      "usdcRefund": 0.06,
+      "netUsd": 6,
+      "shares": 30902.7916,
+      "tokens": 6
+    },
+    {
+      "kind": "buy",
+      "block": 72352629,
+      "ts": 1797660901000,
+      "tx": "0x1bfbd542a424d1c6a29908bb125ed5dbbb3ff77db3096f304289be672ae5be49",
+      "usdcSpent": 7.07,
+      "usdcRefund": 0.07,
+      "netUsd": 7,
+      "shares": 41126.0497,
+      "tokens": 7
+    },
+    {
+      "kind": "buy",
+      "block": 72355332,
+      "ts": 1797661442000,
+      "tx": "0x27844036fad1702c0fa83f560566869e643899937dfe5dac543548ca9a0bb802",
+      "usdcSpent": 2.02,
+      "usdcRefund": 0.02,
+      "netUsd": 2,
+      "shares": 2793.4996,
+      "tokens": 2
+    },
+    {
+      "kind": "buy",
+      "block": 72356532,
+      "ts": 1797661682000,
+      "tx": "0x60897765bb078fa12235db6c3baf7cde6fa2986b4660342ed0c235073c73a2c7",
+      "usdcSpent": 7.07,
+      "usdcRefund": 0.07,
+      "netUsd": 7,
+      "shares": 44783.3821,
+      "tokens": 7
+    },
+    {
+      "kind": "buy",
+      "block": 72357729,
+      "ts": 1797661921000,
+      "tx": "0x05b43b5b649553167e548716d6cd8f0fe6aa56f37d3c7f6ba5996ee84693504c",
+      "usdcSpent": 6.06,
+      "usdcRefund": 0.06,
+      "netUsd": 6,
+      "shares": 29981.4636,
+      "tokens": 6
+    },
+    {
+      "kind": "buy",
+      "block": 72358929,
+      "ts": 1797662161000,
+      "tx": "0xef5f6a53061dec6b050c89c8807922410bb480fb1bfb3bdf061b2ad6bcd849b7",
+      "usdcSpent": 4.04,
+      "usdcRefund": 0.04,
+      "netUsd": 4,
+      "shares": 20988.6603,
+      "tokens": 4
+    },
+    {
+      "kind": "buy",
+      "block": 72360132,
+      "ts": 1797662402000,
+      "tx": "0x2e44414c2b35438c2d9ec959d7769a14553d0445f97c98ceee0e67d2238dbb0f",
+      "usdcSpent": 4.04,
+      "usdcRefund": 0.04,
+      "netUsd": 4,
+      "shares": 20108.8713,
+      "tokens": 4
+    },
+    {
+      "kind": "buy",
+      "block": 72361932,
+      "ts": 1797662762000,
+      "tx": "0xe7228b057892e1247b222a7293067cde34782d1b0cdd06f8946fa6aaf8cb8d53",
+      "usdcSpent": 5.05,
+      "usdcRefund": 0.05,
+      "netUsd": 5,
+      "shares": 32553.5414,
+      "tokens": 5
+    },
+    {
+      "kind": "buy",
+      "block": 72364032,
+      "ts": 1797663182000,
+      "tx": "0xf04f4b4a0acaef73270405e16c7ef16c6afd4f628fcb9fd5614f85d15849565e",
+      "usdcSpent": 6.06,
+      "usdcRefund": 0.06,
+      "netUsd": 6,
+      "shares": 34835.7832,
+      "tokens": 6
+    },
+    {
+      "kind": "buy",
+      "block": 72364332,
+      "ts": 1797663242000,
+      "tx": "0x3f1e8272f9beda6fd131ca8d3e773f3b7fe1c7f78c213364cf9958eb112fc4f6",
+      "usdcSpent": 2.02,
+      "usdcRefund": 0.02,
+      "netUsd": 2,
+      "shares": 12420.9068,
+      "tokens": 2
+    },
+    {
+      "kind": "return",
+      "block": 72366137,
+      "ts": 1797663603000,
+      "tx": "0x56c457d34aeab514637f7221c9886eeed4433c017ed0113e8daf24e66e9a255c",
+      "shares": 270494.9496,
+      "tokens": 11
+    },
+    {
+      "kind": "buy",
+      "block": 72366430,
+      "ts": 1797663661000,
+      "tx": "0xbadd27cb0bcd924c06e9e5f54c4a7094f337c20ebad19d4ba36226a1192c384e",
+      "usdcSpent": 7.07,
+      "usdcRefund": 0.07,
+      "netUsd": 7,
+      "shares": 35461.3578,
+      "tokens": 7
+    },
+    {
+      "kind": "buy",
+      "block": 72367330,
+      "ts": 1797663841000,
+      "tx": "0x5e0098eb0efad56219a9fb302944d7ed10878327bdc44a6a606abe0d3e6fccfe",
+      "usdcSpent": 4.04,
+      "usdcRefund": 0.04,
+      "netUsd": 4,
+      "shares": 17139.3388,
+      "tokens": 4
+    },
+    {
+      "kind": "buy",
+      "block": 72369132,
+      "ts": 1797664202000,
+      "tx": "0x72610afb43b9f026873a9e0cae7e7a8b92df9d1ba7b28121c04a5775489b7cd8",
+      "usdcSpent": 3.03,
+      "usdcRefund": 0.03,
+      "netUsd": 3,
+      "shares": 12962.8728,
+      "tokens": 3
+    },
+    {
+      "kind": "buy",
+      "block": 72370932,
+      "ts": 1797664562000,
+      "tx": "0xc6a932d79a5f6b1225b11ff306de3115f864b2a41c987ed6896744b52bf2d1e5",
+      "usdcSpent": 6.06,
+      "usdcRefund": 0.06,
+      "netUsd": 6,
+      "shares": 39221.5513,
+      "tokens": 6
+    },
+    {
+      "kind": "buy",
+      "block": 72372132,
+      "ts": 1797664802000,
+      "tx": "0xf8f95acadba2a5b508245af21a2d472aac2244047de79067e108dc4881a687ae",
+      "usdcSpent": 2.02,
+      "usdcRefund": 0.02,
+      "netUsd": 2,
+      "shares": 12364.9736,
+      "tokens": 2
+    },
+    {
+      "kind": "buy",
+      "block": 72372432,
+      "ts": 1797664862000,
+      "tx": "0xe3dd220a49d858dd9cf04ccdecdb5dcbaaaa0b560fc9c76cb7f6d845098eaaf0",
+      "usdcSpent": 3.03,
+      "usdcRefund": 0.03,
+      "netUsd": 3,
+      "shares": 5932.9825,
+      "tokens": 3
+    },
+    {
+      "kind": "buy",
+      "block": 72372729,
+      "ts": 1797664921000,
+      "tx": "0x9ab0009a22c3e015f9f9814a778bf10c422b9c1c2fe0faed4bf1ffe8384325bb",
+      "usdcSpent": 4.04,
+      "usdcRefund": 0.04,
+      "netUsd": 4,
+      "shares": 17536.1192,
+      "tokens": 4
+    },
+    {
+      "kind": "buy",
+      "block": 72375732,
+      "ts": 1797665522000,
+      "tx": "0x3b2c9cdfb2da15c9816b11360bb1e5e1ff08f479353fd62b8f1a4b212834899e",
+      "usdcSpent": 4.04,
+      "usdcRefund": 0.04,
+      "netUsd": 4,
+      "shares": 23501.9474,
+      "tokens": 4
+    },
+    {
+      "kind": "buy",
+      "block": 72377229,
+      "ts": 1797665821000,
+      "tx": "0x52cb67e8dbb847a0a0ba8dc4ab2fb0b26385aa73e22ccbd6960c1be80b5ce22c",
+      "usdcSpent": 4.04,
+      "usdcRefund": 0.04,
+      "netUsd": 4,
+      "shares": 22776.1362,
+      "tokens": 4
+    },
+    {
+      "kind": "buy",
+      "block": 72377532,
+      "ts": 1797665882000,
+      "tx": "0x62c44bcbdedba05403d98f8769a65fd104c43029486c7f233d591e2a9ab525a8",
+      "usdcSpent": 3.03,
+      "usdcRefund": 0.03,
+      "netUsd": 3,
+      "shares": 12160.9494,
+      "tokens": 3
+    },
+    {
+      "kind": "buy",
+      "block": 72378732,
+      "ts": 1797666122000,
+      "tx": "0x9699f1f6d2eca207b10d898ad7bbd7aa86edf041f4671d9d0929c985b0d38ac4",
+      "usdcSpent": 4.04,
+      "usdcRefund": 0.04,
+      "netUsd": 4,
+      "shares": 22883.7825,
+      "tokens": 4
+    },
+    {
+      "kind": "buy",
+      "block": 72379929,
+      "ts": 1797666361000,
+      "tx": "0xf3d5177762d1623bb2fe0ea2836fba042a314d399a57294065688d337080d9f2",
+      "usdcSpent": 4.04,
+      "usdcRefund": 0.04,
+      "netUsd": 4,
+      "shares": 9456.513,
+      "tokens": 4
+    },
+    {
+      "kind": "buy",
+      "block": 72383829,
+      "ts": 1797667141000,
+      "tx": "0x3002c986925c2e38939c896ee82db85b5010588226a818fef615667450aa9586",
+      "usdcSpent": 5.05,
+      "usdcRefund": 0.05,
+      "netUsd": 5,
+      "shares": 16627.2059,
+      "tokens": 5
+    },
+    {
+      "kind": "return",
+      "block": 72384137,
+      "ts": 1797667203000,
+      "tx": "0xe9b2109858b8d4439bc4bd47b18b957b0f5b2bf4cb0922bb48d001d4f1490d55",
+      "shares": 248025.7304,
+      "tokens": 11
+    },
+    {
+      "kind": "buy",
+      "block": 72384429,
+      "ts": 1797667261000,
+      "tx": "0x215981082c48c8594b71890732f0cfd273f3c6331d14c6bd4ae591d0ef5add1f",
+      "usdcSpent": 3.03,
+      "usdcRefund": 0.03,
+      "netUsd": 3,
+      "shares": 10406.8837,
+      "tokens": 3
+    },
+    {
+      "kind": "buy",
+      "block": 72386229,
+      "ts": 1797667621000,
+      "tx": "0xdc47aacf595c36d30a0305555c1344e178ca62a2e6d2e9e314ec2c0a97bf7278",
+      "usdcSpent": 3.03,
+      "usdcRefund": 0.03,
+      "netUsd": 3,
+      "shares": 6033.1935,
+      "tokens": 3
+    },
+    {
+      "kind": "buy",
+      "block": 72386832,
+      "ts": 1797667742000,
+      "tx": "0xbc172bacd614f85db08d257616dbd30a5163de15b499afbad4313e3acdfd629a",
+      "usdcSpent": 3.03,
+      "usdcRefund": 0.03,
+      "netUsd": 3,
+      "shares": 11879.8167,
+      "tokens": 3
+    },
+    {
+      "kind": "buy",
+      "block": 72387732,
+      "ts": 1797667922000,
+      "tx": "0x4e7b5f611441b35874e6ed2509adda6fc73cd311b9b664df5d52604f3d7d9249",
+      "usdcSpent": 6.06,
+      "usdcRefund": 0.06,
+      "netUsd": 6,
+      "shares": 28486.9442,
+      "tokens": 6
+    },
+    {
+      "kind": "buy",
+      "block": 72388634,
+      "ts": 1797668102000,
+      "tx": "0x53351ff68fe759ede06d29e821454450cf8e4e091e2347d633056caae276ea2c",
+      "usdcSpent": 4.04,
+      "usdcRefund": 0.04,
+      "netUsd": 4,
+      "shares": 8992.1131,
+      "tokens": 4
+    },
+    {
+      "kind": "buy",
+      "block": 72389829,
+      "ts": 1797668341000,
+      "tx": "0x1169fdcc9b72a80a9932964040d159051cedf08d7ec7d28896cd0b1f72bf9516",
+      "usdcSpent": 4.04,
+      "usdcRefund": 0.04,
+      "netUsd": 4,
+      "shares": 13918.5169,
+      "tokens": 4
+    },
+    {
+      "kind": "buy",
+      "block": 72390729,
+      "ts": 1797668521000,
+      "tx": "0xa678fba711fd294f2236c2bc9a89f090df5e5779980792d978cda86454dfc810",
+      "usdcSpent": 4.04,
+      "usdcRefund": 0.04,
+      "netUsd": 4,
+      "shares": 14832.1142,
+      "tokens": 4
+    },
+    {
+      "kind": "buy",
+      "block": 72391632,
+      "ts": 1797668702000,
+      "tx": "0xf0a36c8329957c46acd0cf40d4d58a849542790bd3f59b724521bdca11796609",
+      "usdcSpent": 3.03,
+      "usdcRefund": 0.03,
+      "netUsd": 3,
+      "shares": 15085.6207,
+      "tokens": 3
+    },
+    {
+      "kind": "buy",
+      "block": 72392529,
+      "ts": 1797668881000,
+      "tx": "0xc7ac19f1620d70919700c34a5e6861bdc67d07145746ad28dd833cc2f702b992",
+      "usdcSpent": 6.06,
+      "usdcRefund": 0.06,
+      "netUsd": 6,
+      "shares": 27212.5721,
+      "tokens": 6
+    },
+    {
+      "kind": "buy",
+      "block": 72392832,
+      "ts": 1797668942000,
+      "tx": "0xdb984ffce6fe25321da2c89997da52fc92106d045b6cc02304c889db2ff9f7e8",
+      "usdcSpent": 6.06,
+      "usdcRefund": 0.06,
+      "netUsd": 6,
+      "shares": 36989.102,
+      "tokens": 6
+    },
+    {
+      "kind": "buy",
+      "block": 72393732,
+      "ts": 1797669122000,
+      "tx": "0xfdf90af4eac995fee04eeb1c0cdc7d6ff758c07dc1e6ecd7333545300f127edc",
+      "usdcSpent": 2.02,
+      "usdcRefund": 0.02,
+      "netUsd": 2,
+      "shares": 8466.5701,
+      "tokens": 2
+    },
+    {
+      "kind": "buy",
+      "block": 72395532,
+      "ts": 1797669482000,
+      "tx": "0x076008cfdd962a8a1f02833411f3bf5397759d1116d5f74af2de6509a9f93e7c",
+      "usdcSpent": 4.04,
+      "usdcRefund": 0.04,
+      "netUsd": 4,
+      "shares": 14031.7955,
+      "tokens": 4
+    },
+    {
+      "kind": "buy",
+      "block": 72396433,
+      "ts": 1797669662000,
+      "tx": "0x1cc020c7392d8f172e4063086e6f2011c23d464f46b0ed63b56f3d8d7e266f7c",
+      "usdcSpent": 6.06,
+      "usdcRefund": 0.06,
+      "netUsd": 6,
+      "shares": 26589.7279,
+      "tokens": 6
+    },
+    {
+      "kind": "buy",
+      "block": 72396732,
+      "ts": 1797669722000,
+      "tx": "0x8e399f5eb1aa7637121e13f3eecfb17e056bf187010746d5d2c1c20d4f8a093e",
+      "usdcSpent": 5.05,
+      "usdcRefund": 0.05,
+      "netUsd": 5,
+      "shares": 21615.2958,
+      "tokens": 5
+    },
+    {
+      "kind": "buy",
+      "block": 72397030,
+      "ts": 1797669781000,
+      "tx": "0xc91ad375e380c6af327a3fa776c3d09ea8b5cea76419774453e3cb4f5c44fd15",
+      "usdcSpent": 3.03,
+      "usdcRefund": 0.03,
+      "netUsd": 3,
+      "shares": 14526.3695,
+      "tokens": 3
+    },
+    {
+      "kind": "buy",
+      "block": 72397329,
+      "ts": 1797669841000,
+      "tx": "0x9503f1f257bc6ff9f2b60fe2ae845d69f5ca504783a9e0511374f069bbc0a3ea",
+      "usdcSpent": 5.05,
+      "usdcRefund": 0.05,
+      "netUsd": 5,
+      "shares": 25119.086,
+      "tokens": 5
+    },
+    {
+      "kind": "return",
+      "block": 72402138,
+      "ts": 1797670803000,
+      "tx": "0x8eec46f1da569a892cfa105a06cbeb84bb4e581fcb17374b19df366874a65668",
+      "shares": 284185.7221,
+      "tokens": 11
+    },
+    {
+      "kind": "buy",
+      "block": 72406029,
+      "ts": 1797671581000,
+      "tx": "0x6627d8a5b579358d1790cf6b91f5dcdbe7d179b65adefc95c7739bd62d08ac6d",
+      "usdcSpent": 2.02,
+      "usdcRefund": 0.02,
+      "netUsd": 2,
+      "shares": 2760.1456,
+      "tokens": 2
+    },
+    {
+      "kind": "buy",
+      "block": 72408132,
+      "ts": 1797672002000,
+      "tx": "0x519930b583b8c92b77ec974e0277870d8735c89b48b94ef77b10da3825003857",
+      "usdcSpent": 3.03,
+      "usdcRefund": 0.03,
+      "netUsd": 3,
+      "shares": 15344.7787,
+      "tokens": 3
+    },
+    {
+      "kind": "buy",
+      "block": 72409932,
+      "ts": 1797672362000,
+      "tx": "0x65404a71d0b4faea0bcefec1cf52e8c5b13c0870919ff919e5107cf94006a931",
+      "usdcSpent": 5.05,
+      "usdcRefund": 0.05,
+      "netUsd": 5,
+      "shares": 20634.5487,
+      "tokens": 5
+    },
+    {
+      "kind": "buy",
+      "block": 72410232,
+      "ts": 1797672422000,
+      "tx": "0x54ff15f4650fa5ce418b3c1b187666937aeaa5ca0ebf50b2d881762602537f75",
+      "usdcSpent": 3.03,
+      "usdcRefund": 0.03,
+      "netUsd": 3,
+      "shares": 14087.0025,
+      "tokens": 3
+    },
+    {
+      "kind": "buy",
+      "block": 72410532,
+      "ts": 1797672482000,
+      "tx": "0xdc0d81e39811beb767f8383e23191c8f5b95723eb7809768de0697424f40e476",
+      "usdcSpent": 6.06,
+      "usdcRefund": 0.06,
+      "netUsd": 6,
+      "shares": 30763.949,
+      "tokens": 6
+    },
+    {
+      "kind": "buy",
+      "block": 72411729,
+      "ts": 1797672721000,
+      "tx": "0x0d1413732379e2d47272a1e7b7b36e869251bc7078c14118dde3afa86c4bc911",
+      "usdcSpent": 4.04,
+      "usdcRefund": 0.04,
+      "netUsd": 4,
+      "shares": 25699.1754,
+      "tokens": 4
+    },
+    {
+      "kind": "buy",
+      "block": 72412029,
+      "ts": 1797672781000,
+      "tx": "0x8af946919785bed279ff34f6ea407aceafeabd2cf0e018d9d04ee2cb0951d320",
+      "usdcSpent": 4.04,
+      "usdcRefund": 0.04,
+      "netUsd": 4,
+      "shares": 19538.0477,
+      "tokens": 4
+    },
+    {
+      "kind": "buy",
+      "block": 72412631,
+      "ts": 1797672901000,
+      "tx": "0x46c1c6abf14317b2b32e43f642716686a922eb59f3568a226315272f5e0ede93",
+      "usdcSpent": 3.03,
+      "usdcRefund": 0.03,
+      "netUsd": 3,
+      "shares": 14495.8239,
+      "tokens": 3
+    },
+    {
+      "kind": "buy",
+      "block": 72413232,
+      "ts": 1797673022000,
+      "tx": "0x677f3b7c59e85c4138063c27543110c1082c9e6e65344a9171589514b41ea25c",
+      "usdcSpent": 3.03,
+      "usdcRefund": 0.03,
+      "netUsd": 3,
+      "shares": 5877.5561,
+      "tokens": 3
+    },
+    {
+      "kind": "buy",
+      "block": 72414129,
+      "ts": 1797673201000,
+      "tx": "0xd0d8a507babaa2d83eb1fd6e9258644df6608c290bbc3569cd2c8ce7fe73033d",
+      "usdcSpent": 4.04,
+      "usdcRefund": 0.04,
+      "netUsd": 4,
+      "shares": 17829.6582,
+      "tokens": 4
+    },
+    {
+      "kind": "buy",
+      "block": 72414734,
+      "ts": 1797673322000,
+      "tx": "0xbe05c415fb8be452d9a4051b91bdde5986e114d652c36f6e2f2c32adabe691c8",
+      "usdcSpent": 5.05,
+      "usdcRefund": 0.05,
+      "netUsd": 5,
+      "shares": 19364.2436,
+      "tokens": 5
+    },
+    {
+      "kind": "buy",
+      "block": 72417129,
+      "ts": 1797673801000,
+      "tx": "0x53d1cb2c862250de9487259d612fe72484e8698f66af4315e3aab8099c640038",
+      "usdcSpent": 4.04,
+      "usdcRefund": 0.04,
+      "netUsd": 4,
+      "shares": 13506.1501,
+      "tokens": 4
+    },
+    {
+      "kind": "buy",
+      "block": 72417429,
+      "ts": 1797673861000,
+      "tx": "0x7ea00062f5cc7db86beb09dbdfae900cf6e449c02f1c355fba78cea750c783d7",
+      "usdcSpent": 5.05,
+      "usdcRefund": 0.05,
+      "netUsd": 5,
+      "shares": 25828.0531,
+      "tokens": 5
+    },
+    {
+      "kind": "return",
+      "block": 72420138,
+      "ts": 1797674403000,
+      "tx": "0x80376fde20e17c9aa2955bea93a678e4160c4e8ebf22cede65ddaa3a16461ec1",
+      "shares": 225729.1325,
+      "tokens": 11
+    },
+    {
+      "kind": "buy",
+      "block": 72421029,
+      "ts": 1797674581000,
+      "tx": "0xa9525c34077a0e97be7ba733b8c3d2f5c1604fd9ded58db029a9b54e4ad73d4f",
+      "usdcSpent": 5.05,
+      "usdcRefund": 0.05,
+      "netUsd": 5,
+      "shares": 16840.3439,
+      "tokens": 5
+    },
+    {
+      "kind": "buy",
+      "block": 72422229,
+      "ts": 1797674821000,
+      "tx": "0x86b4a20d5aeda7613e7240cad6927d36c36c7e9ed84601fd8b5e739ec9bc35d1",
+      "usdcSpent": 2.02,
+      "usdcRefund": 0.02,
+      "netUsd": 2,
+      "shares": 8337.2316,
+      "tokens": 2
+    },
+    {
+      "kind": "buy",
+      "block": 72424332,
+      "ts": 1797675242000,
+      "tx": "0xd746c47c680d6f52bc8d8bc53565a53b31f65012a41a82a8193d5e49dac63f2e",
+      "usdcSpent": 3.03,
+      "usdcRefund": 0.03,
+      "netUsd": 3,
+      "shares": 14032.747,
+      "tokens": 3
+    },
+    {
+      "kind": "buy",
+      "block": 72425232,
+      "ts": 1797675422000,
+      "tx": "0xe3a6c5291b332a131f0e55fad5c0a34d074361b2dc1a44af624a92f54120e839",
+      "usdcSpent": 4.04,
+      "usdcRefund": 0.04,
+      "netUsd": 4,
+      "shares": 18552.2336,
+      "tokens": 4
+    },
+    {
+      "kind": "buy",
+      "block": 72425829,
+      "ts": 1797675541000,
+      "tx": "0x9d692a07f1b3e33f3aaf77f105eb6deafca318c8a09c498129974f3aaff5558d",
+      "usdcSpent": 4.04,
+      "usdcRefund": 0.04,
+      "netUsd": 4,
+      "shares": 17635.0098,
+      "tokens": 4
+    },
+    {
+      "kind": "buy",
+      "block": 72427332,
+      "ts": 1797675842000,
+      "tx": "0x3c128cbcdf04708e6b84f6f1923290ccaa462991f6a7aa216d785561700b2433",
+      "usdcSpent": 6.06,
+      "usdcRefund": 0.06,
+      "netUsd": 6,
+      "shares": 23320.8546,
+      "tokens": 6
+    },
+    {
+      "kind": "buy",
+      "block": 72427629,
+      "ts": 1797675901000,
+      "tx": "0xa47920d308247291775b1431538199acd615e206d55d7ee99946ea9dcf1061f8",
+      "usdcSpent": 3.03,
+      "usdcRefund": 0.03,
+      "netUsd": 3,
+      "shares": 10355.4562,
+      "tokens": 3
+    },
+    {
+      "kind": "buy",
+      "block": 72428829,
+      "ts": 1797676141000,
+      "tx": "0xb4585c14b8df13268a419ee3e9698b36fd7f6a9791432e5d0977084e38d942bd",
+      "usdcSpent": 4.04,
+      "usdcRefund": 0.04,
+      "netUsd": 4,
+      "shares": 9059.1247,
+      "tokens": 4
+    },
+    {
+      "kind": "buy",
+      "block": 72434532,
+      "ts": 1797677282000,
+      "tx": "0x2d62403276d78ace1c7b544b6e67e399183d47d440cf483e709b86a6bfcb7241",
+      "usdcSpent": 6.06,
+      "usdcRefund": 0.06,
+      "netUsd": 6,
+      "shares": 26328.2725,
+      "tokens": 6
+    },
+    {
+      "kind": "buy",
+      "block": 72435129,
+      "ts": 1797677401000,
+      "tx": "0x95052fa8f84a929d591c87ff8252d946d8516ce39b888b6f95e43ff2ba8ec802",
+      "usdcSpent": 6.06,
+      "usdcRefund": 0.06,
+      "netUsd": 6,
+      "shares": 23323.157,
+      "tokens": 6
+    },
+    {
+      "kind": "buy",
+      "block": 72435429,
+      "ts": 1797677461000,
+      "tx": "0xa6b529dec601ee19b3d66b2fed48b5524af091e190a70d0ce315492696bc91be",
+      "usdcSpent": 3.03,
+      "usdcRefund": 0.03,
+      "netUsd": 3,
+      "shares": 21256.2432,
+      "tokens": 3
+    },
+    {
+      "kind": "buy",
+      "block": 72437829,
+      "ts": 1797677941000,
+      "tx": "0xa6c03f7224566307745ae63f2e6ecd8ac546fb95d29a2d9deff0f1cc9501b78d",
+      "usdcSpent": 4.04,
+      "usdcRefund": 0.04,
+      "netUsd": 4,
+      "shares": 16105.0348,
+      "tokens": 4
+    },
+    {
+      "kind": "return",
+      "block": 72438138,
+      "ts": 1797678003000,
+      "tx": "0x7b9a443765200cff3d6fd79bcea2d4f01867104fc834495df022a22bd94dc5ef",
+      "shares": 205145.7091,
+      "tokens": 11
+    },
+    {
+      "kind": "buy",
+      "block": 72438432,
+      "ts": 1797678062000,
+      "tx": "0x4a8bf1e87244c33b9849b253fb8919e63810f0a4d227d6ec70b02e71e0956a5c",
+      "usdcSpent": 6.06,
+      "usdcRefund": 0.06,
+      "netUsd": 6,
+      "shares": 27464.2126,
+      "tokens": 6
+    },
+    {
+      "kind": "buy",
+      "block": 72439029,
+      "ts": 1797678181000,
+      "tx": "0xf816f27b3f17cc3dd6fdf61a0199ddcc44bd85e6eba219ea053712d870e0f018",
+      "usdcSpent": 2.02,
+      "usdcRefund": 0.02,
+      "netUsd": 2,
+      "shares": 10012.0631,
+      "tokens": 2
     }
   ]
 }
