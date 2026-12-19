@@ -1,46 +1,10 @@
 {
   "wallet": "0xd9dd74e1109fa6fb8772706594bcabfbedfb706d",
   "seededFromBlock": 38610049,
-  "lastIndexedBlock": 72447632,
-  "updatedAt": 1797680008948,
+  "lastIndexedBlock": 72538313,
+  "updatedAt": 1797698118510,
   "usdcBalance": 15286.43,
-  "holdings": [
-    {
-      "playerId": "courtland-sutton",
-      "tokenIdSuffix": "1986714215",
-      "shares": 11210.9421
-    },
-    {
-      "playerId": "isiah-pacheco",
-      "tokenIdSuffix": "509502421",
-      "shares": 9157.6534
-    },
-    {
-      "playerId": "jk-dobbins",
-      "tokenIdSuffix": "184212668",
-      "shares": 7553.5208
-    },
-    {
-      "playerId": "khalil-shakir",
-      "tokenIdSuffix": "1631265816",
-      "shares": 3118.681
-    },
-    {
-      "playerId": "josh-jacobs",
-      "tokenIdSuffix": "1511237082",
-      "shares": 2703.9454
-    },
-    {
-      "playerId": "kyren-williams",
-      "tokenIdSuffix": "1704342915",
-      "shares": 2022.4385
-    },
-    {
-      "playerId": "kenneth-walker",
-      "tokenIdSuffix": "1634868202",
-      "shares": 1709.0945
-    }
-  ],
+  "holdings": [],
   "players": {
     "33526712": {
       "shares": 297675.6931,
@@ -166358,6 +166322,14 @@
       "netUsd": 2,
       "shares": 10012.0631,
       "tokens": 2
+    },
+    {
+      "kind": "return",
+      "block": 72456138,
+      "ts": 1797681603000,
+      "tx": "0xe16086a1c8caaabd4fdcd5d98baf0426ce6b75152be026abbd3a0dc79ade640a",
+      "shares": 37476.2757,
+      "tokens": 7
     }
   ]
 }
